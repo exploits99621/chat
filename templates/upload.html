@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Video</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #ffffff;
+            color: #333;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .navbar {
+            background: #f8f9fa;
+            padding: 15px 25px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #e0e0e0;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: #555;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .nav-links a:hover {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+        }
+        .upload-container {
+            max-width: 600px;
+            margin: 30px auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid #e0e0e0;
+        }
+        .upload-container h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .upload-container .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .form-group input[type="text"],
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+        .form-group input[type="text"]:focus,
+        .form-group textarea:focus {
+            border-color: #667eea;
+            outline: none;
+        }
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        .file-upload {
+            border: 2px dashed #e0e0e0;
+            border-radius: 10px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #fafafa;
+        }
+        .file-upload:hover {
+            border-color: #667eea;
+            background: #f0f0ff;
+        }
+        .file-upload .icon {
+            font-size: 50px;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .file-upload .text {
+            color: #666;
+            font-size: 14px;
+        }
+        .file-upload .text strong {
+            color: #667eea;
+        }
+        .file-upload input[type="file"] {
+            display: none;
+        }
+        .file-name {
+            margin-top: 10px;
+            padding: 10px;
+            background: #e8f0fe;
+            border-radius: 5px;
+            color: #333;
+            font-size: 14px;
+            display: none;
+        }
+        .file-name.show {
+            display: block;
+        }
+        .btn-upload {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .btn-upload:hover {
+            transform: scale(1.02);
+        }
+        .btn-upload:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .supported-formats {
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+            margin-top: 15px;
+        }
+        .supported-formats span {
+            display: inline-block;
+            background: #f0f0f0;
+            padding: 2px 10px;
+            border-radius: 10px;
+            margin: 2px;
+            font-size: 11px;
+        }
+        .flash-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border: 1px solid #c3e6cb;
+            text-align: center;
+        }
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+            .nav-links {
+                justify-content: center;
+            }
+            .upload-container {
+                padding: 20px;
+            }
+            .file-upload {
+                padding: 30px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <div class="logo">Social</div>
+            <div class="nav-links">
+                <a href="/dashboard">Home</a>
+                <a href="/search">Search</a>
+                <a href="/edit_profile">Edit Profile</a>
+                <a href="/upload_video">Upload Video</a>
+                <a href="/logout">Logout</a>
+            </div>
+        </nav>
+        
+        <div class="upload-container">
+            <h2>📹 Upload Video</h2>
+            <p class="subtitle">Share your videos with everyone!</p>
+            
+            <form method="POST" enctype="multipart/form-data" id="uploadForm">
+                <div class="form-group">
+                    <label>Video Title</label>
+                    <input type="text" name="title" placeholder="Enter video title..." required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="description" placeholder="Write something about this video..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Select Video</label>
+                    <div class="file-upload" id="fileDrop">
+                        <span class="icon">🎥</span>
+                        <div class="text">
+                            <strong>Click to browse</strong> or drag and drop<br>
+                            <span style="font-size:12px; color:#999;">MP4, AVI, MOV, MKV supported</span>
+                        </div>
+                        <input type="file" name="video" accept="video/*" id="videoInput" required>
+                    </div>
+                    <div class="file-name" id="fileName">📹 <span id="fileNameText"></span></div>
+                </div>
+                
+                <div class="supported-formats">
+                    Supported formats: 
+                    <span>MP4</span>
+                    <span>AVI</span>
+                    <span>MOV</span>
+                    <span>MKV</span>
+                    <span>WEBM</span>
+                    <span>FLV</span>
+                </div>
+                
+                <button type="submit" class="btn-upload" id="uploadBtn">🚀 Upload Video</button>
+            </form>
+        </div>
+        
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-message">{{ messages[0] }}</div>
+            {% endif %}
+        {% endwith %}
+    </div>
+    
+    <script>
+        const videoInput = document.getElementById('videoInput');
+        const fileName = document.getElementById('fileName');
+        const fileNameText = document.getElementById('fileNameText');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const fileDrop = document.getElementById('fileDrop');
+        
+        videoInput.addEventListener('change', function() {
+            if (this.files.length > 0) {
+                const file = this.files[0];
+                fileNameText.textContent = file.name + ' (' + (file.size / 1024 / 1024).toFixed(2) + ' MB)';
+                fileName.classList.add('show');
+                uploadBtn.disabled = false;
+            } else {
+                fileName.classList.remove('show');
+                uploadBtn.disabled = true;
+            }
+        });
+        
+        fileDrop.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            this.style.borderColor = '#667eea';
+            this.style.background = '#f0f0ff';
+        });
+        
+        fileDrop.addEventListener('dragleave', function(e) {
+            e.preventDefault();
+            this.style.borderColor = '#e0e0e0';
+            this.style.background = '#fafafa';
+        });
+        
+        fileDrop.addEventListener('drop', function(e) {
+            e.preventDefault();
+            this.style.borderColor = '#e0e0e0';
+            this.style.background = '#fafafa';
+            
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                videoInput.files = files;
+                const event = new Event('change');
+                videoInput.dispatchEvent(event);
+            }
+        });
+        
+        document.getElementById('uploadForm').addEventListener('submit', function(e) {
+            const file = videoInput.files[0];
+            if (!file) {
+                e.preventDefault();
+                alert('Please select a video file!');
+                return;
+            }
+            
+            if (file.size > 100 * 1024 * 1024) {
+                e.preventDefault();
+                alert('Video is too large! Maximum size is 100MB.');
+                return;
+            }
+            
+            uploadBtn.textContent = '⏳ Uploading...';
+            uploadBtn.disabled = true;
+        });
+    </script>
+</body>
+</html>

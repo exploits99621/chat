@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #ffffff;
+            color: #333;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .navbar {
+            background: #f8f9fa;
+            padding: 15px 25px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #e0e0e0;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: #555;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .nav-links a:hover {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+        }
+        .profile-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #e0e0e0;
+            margin-top: 20px;
+        }
+        .profile-section h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .profile-section p {
+            margin: 6px 0;
+            font-size: 15px;
+            color: #555;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.3s;
+            color: #fff;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+        .btn-secondary {
+            background: #6c757d;
+        }
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+            .nav-links {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <div class="logo">Social</div>
+            <div class="nav-links">
+                <a href="/dashboard">Home</a>
+                <a href="/search">Search</a>
+                <a href="/edit_profile">Edit Profile</a>
+                <a href="/upload_video">Upload Video</a>
+                <a href="/logout">Logout</a>
+            </div>
+        </nav>
+        
+        <div class="profile-section">
+            <h1>👤 {{ user.username }}</h1>
+            <p>📧 Email: {{ user.email }}</p>
+            <p>📱 Phone: {{ user.phone or 'Not provided' }}</p>
+            <p>📝 Bio: {{ user.bio or 'No bio yet' }}</p>
+            <p>📅 Joined: {{ user.created_at.strftime('%Y-%m-%d') }}</p>
+            
+            {% if user.id != session['user_id'] %}
+                <br>
+                <a href="/send_message/{{ user.id }}" class="btn btn-primary">💬 Send Message</a>
+                <a href="/chat/{{ user.id }}" class="btn btn-secondary">💬 Chat</a>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
